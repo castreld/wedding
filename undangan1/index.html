@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <script src="config.js"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .font-great-vibes {
+      font-family: 'Great Vibes', cursive;
+    }
+    #lightbox {
+      transition: opacity 0.3s ease-in-out;
+    }
+    #lightbox img {
+      transition: transform 0.3s ease-in-out;
+    }
+    [data-aos] {
+      opacity: 0;
+      transition-property: transform, opacity;
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-gray-800">
+
+  <div id="cover" class="fixed inset-0 bg-black bg-opacity-80 z-50 flex flex-col items-center justify-center text-white text-center p-8 transition-opacity duration-1000">
+    <h2 class="text-2xl font-light">Undangan Pernikahan</h2>
+    <h1 id="cover-groom-name" class="font-great-vibes text-6xl md:text-8xl my-4"></h1>
+    <h2 class="font-great-vibes text-4xl">&</h2>
+    <h1 id="cover-bride-name" class="font-great-vibes text-6xl md:text-8xl my-4"></h1>
+    <p class="mt-8 mb-4">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+    <button id="open-invitation" class="bg-amber-800 text-white px-6 py-3 rounded-full hover:bg-amber-700 transition-colors duration-300 shadow-lg">
+      Buka Undangan
+    </button>
+  </div>
+
+  <main id="main-content" class="opacity-0 transition-opacity duration-1000">
+    
+    <header class="h-screen bg-cover bg-center flex flex-col items-center justify-center text-white text-center p-4" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/background.jpg');">
+      <h2 data-aos="fade-down" data-aos-delay="200" class="text-xl font-light tracking-widest">THE WEDDING OF</h2>
+      <h1 data-aos="zoom-in" data-aos-delay="400" id="hero-groom-name" class="font-great-vibes text-7xl md:text-9xl my-4"></h1>
+      <h2 data-aos="zoom-in" data-aos-delay="600" class="font-great-vibes text-5xl">&</h2>
+      <h1 data-aos="zoom-in" data-aos-delay="800" id="hero-bride-name" class="font-great-vibes text-7xl md:text-9xl my-4"></h1>
+      <p data-aos="fade-up" data-aos-delay="1000" id="hero-date" class="text-lg mt-4"></p>
+    </header>
+
+    <section class="py-20 px-8 text-center bg-white">
+      <div class="max-w-4xl mx-auto">
+        <p data-aos="fade-up" class="text-gray-600 mb-12" id="opening-words"></p>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-12">
+          <div data-aos="fade-right" class="flex flex-col items-center">
+            <img id="groom-photo" class="w-48 h-48 rounded-full object-cover shadow-lg mb-4" alt="Mempelai Pria">
+            <h3 id="groom-name" class="font-great-vibes text-5xl text-amber-800"></h3>
+            <p id="groom-family" class="mt-2 text-gray-500"></p>
+            <a id="groom-instagram" href="#" target="_blank" class="mt-2 text-amber-800 hover:text-amber-600">Instagram</a>
+          </div>
+          <span data-aos="zoom-in" data-aos-delay="200" class="font-great-vibes text-6xl text-amber-800">&</span>
+          <div data-aos="fade-left" class="flex flex-col items-center">
+            <img id="bride-photo" class="w-48 h-48 rounded-full object-cover shadow-lg mb-4" alt="Mempelai Wanita">
+            <h3 id="bride-name" class="font-great-vibes text-5xl text-amber-800"></h3>
+            <p id="bride-family" class="mt-2 text-gray-500"></p>
+            <a id="bride-instagram" href="#" target="_blank" class="mt-2 text-amber-800 hover:text-amber-600">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-stone-100 text-center">
+        <h2 data-aos="fade-up" class="font-great-vibes text-5xl text-amber-800 mb-8">Menuju Hari Bahagia</h2>
+        <div data-aos="zoom-in" id="countdown" class="flex justify-center gap-4 md:gap-8 text-amber-900">
+            <div class="bg-white p-4 rounded-lg shadow-md min-w-[70px]"><div id="days" class="text-4xl font-bold">00</div><div class="text-sm">Hari</div></div>
+            <div class="bg-white p-4 rounded-lg shadow-md min-w-[70px]"><div id="hours" class="text-4xl font-bold">00</div><div class="text-sm">Jam</div></div>
+            <div class="bg-white p-4 rounded-lg shadow-md min-w-[70px]"><div id="minutes" class="text-4xl font-bold">00</div><div class="text-sm">Menit</div></div>
+            <div class="bg-white p-4 rounded-lg shadow-md min-w-[70px]"><div id="seconds" class="text-4xl font-bold">00</div><div class="text-sm">Detik</div></div>
+        </div>
+    </section>
+
+    <section class="py-20 px-8 text-center bg-white">
+      <h2 data-aos="fade-up" class="font-great-vibes text-6xl text-amber-800 mb-12">Save the Date</h2>
+      <div class="max-w-4xl mx-auto flex flex-col md:flex-row gap-8">
+        <div data-aos="fade-up" data-aos-delay="200" class="flex-1 bg-stone-50 p-8 rounded-lg shadow-lg">
+          <h3 class="text-3xl font-great-vibes text-amber-800 mb-4">Akad Nikah</h3>
+          <p id="ceremony-date" class="text-lg font-semibold"></p><p id="ceremony-time" class="text-gray-600 mb-4"></p>
+          <p id="ceremony-place" class="font-bold"></p><p id="ceremony-address" class="text-gray-500 text-sm"></p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="400" class="flex-1 bg-stone-50 p-8 rounded-lg shadow-lg">
+          <h3 class="text-3xl font-great-vibes text-amber-800 mb-4">Resepsi</h3>
+          <p id="reception-date" class="text-lg font-semibold"></p><p id="reception-time" class="text-gray-600 mb-4"></p>
+          <p id="reception-place" class="font-bold"></p><p id="reception-address" class="text-gray-500 text-sm"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 px-8 text-center bg-stone-100">
+        <h2 data-aos="fade-up" class="font-great-vibes text-6xl text-amber-800 mb-8">Lokasi Acara</h2>
+        <div data-aos="zoom-in" id="map-container" class="max-w-4xl mx-auto h-[450px] rounded-lg shadow-lg overflow-hidden"></div>
+    </section>
+
+    <section class="py-20 px-8 text-center bg-white">
+        <h2 data-aos="fade-up" class="font-great-vibes text-6xl text-amber-800 mb-12">Momen Bahagia Kami</h2>
+        <div id="gallery-container" class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-4">
+        </div>
+    </section>
+
+    <section class="py-20 px-8 text-center bg-stone-100">
+        <h2 data-aos="fade-up" class="font-great-vibes text-6xl text-amber-800 mb-4">Kirim Hadiah</h2>
+        <p data-aos="fade-up" data-aos-delay="200" class="text-gray-600 mb-12 max-w-2xl mx-auto">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.</p>
+        <div id="gift-container" class="max-w-md mx-auto space-y-4">
+        </div>
+    </section>
+    
+    <footer class="py-20 text-center bg-white">
+        <p data-aos="zoom-in" id="closing-quote" class="text-gray-600 mb-8 max-w-2xl mx-auto"></p>
+        <h2 data-aos="fade-up" data-aos-delay="200" class="font-great-vibes text-5xl text-amber-800" id="footer-groom-name"></h2>
+        <h3 data-aos="zoom-in" data-aos-delay="400" class="font-great-vibes text-4xl text-amber-800">&</h3>
+        <h2 data-aos="fade-up" data-aos-delay="600" class="font-great-vibes text-5xl text-amber-800" id="footer-bride-name"></h2>
+    </footer>
+
+  </main>
+  
+  <div id="lightbox" class="hidden fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-4" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Galeri Foto" class="max-w-full max-h-full rounded-lg shadow-lg">
+    <button class="absolute top-5 right-5 text-white text-3xl">&times;</button>
+  </div>
+  
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    document.getElementById('open-invitation').addEventListener('click', function() {
+      const cover = document.getElementById('cover');
+      const mainContent = document.getElementById('main-content');
+      
+      cover.style.opacity = '0';
+      setTimeout(() => cover.style.display = 'none', 1000);
+      
+      mainContent.style.opacity = '1';
+      
+      window.scrollTo(0, 0);
+      AOS.init({ duration: 1000, once: true });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('cover-groom-name').textContent = config.groom.name;
+      document.getElementById('cover-bride-name').textContent = config.bride.name;
+      document.getElementById('hero-groom-name').textContent = config.groom.name;
+      document.getElementById('hero-bride-name').textContent = config.bride.name;
+      document.getElementById('hero-date').textContent = config.ceremony.date;
+      document.getElementById('opening-words').textContent = config.openingWords;
+      document.getElementById('groom-name').textContent = config.groom.name;
+      document.getElementById('groom-family').textContent = config.groom.family;
+      document.getElementById('groom-photo').src = config.groom.photo;
+      document.getElementById('groom-instagram').href = config.groom.instagram;
+      document.getElementById('bride-name').textContent = config.bride.name;
+      document.getElementById('bride-family').textContent = config.bride.family;
+      document.getElementById('bride-photo').src = config.bride.photo;
+      document.getElementById('bride-instagram').href = config.bride.instagram;
+      document.getElementById('ceremony-date').textContent = config.ceremony.date;
+      document.getElementById('ceremony-time').textContent = `Pukul: ${config.ceremony.time}`;
+      document.getElementById('ceremony-place').textContent = config.ceremony.place;
+      document.getElementById('ceremony-address').textContent = config.ceremony.address;
+      document.getElementById('reception-date').textContent = config.reception.date;
+      document.getElementById('reception-time').textContent = `Pukul: ${config.reception.time}`;
+      document.getElementById('reception-place').textContent = config.reception.place;
+      document.getElementById('reception-address').textContent = config.reception.address;
+      document.getElementById('map-container').innerHTML = config.googleMapEmbed;
+      document.getElementById('closing-quote').textContent = config.closingQuote;
+      document.getElementById('footer-groom-name').textContent = config.groom.name;
+      document.getElementById('footer-bride-name').textContent = config.bride.name;
+
+      const galleryContainer = document.getElementById('gallery-container');
+      config.gallery.forEach((imageUrl, index) => {
+        const galleryItem = `
+          <div data-aos="zoom-in" data-aos-delay="${(index % 3) * 150}">
+            <img src="${imageUrl}" alt="Galeri ${index + 1}" class="w-full h-full object-cover rounded-lg shadow-md cursor-pointer hover:scale-105 transition-transform duration-300" onclick="openLightbox('${imageUrl}')">
+          </div>
+        `;
+        galleryContainer.innerHTML += galleryItem;
+      });
+
+
+      const giftContainer = document.getElementById('gift-container');
+      config.gifts.forEach((gift, index) => {
+        let giftItem;
+        if (gift.bank) {
+            giftItem = `
+            <div data-aos="fade-up" data-aos-delay="${index * 150}" class="bg-white p-4 rounded-lg shadow-md text-left">
+                <p class="font-semibold text-lg">${gift.bank}</p>
+                <p class="text-gray-600">a.n. ${gift.accountName}</p>
+                <p id="acc-${index}" class="text-xl font-bold my-2">${gift.accountNumber}</p>
+                <button onclick="copyToClipboard('acc-${index}', this)" class="w-full bg-amber-700 text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition-colors duration-300 text-sm">Salin Nomor Rekening</button>
+            </div>
+          `;
+        } else if (gift.showAddress) {
+            giftItem = `
+             <div data-aos="fade-up" data-aos-delay="${index * 150}" class="bg-white p-4 rounded-lg shadow-md text-left">
+                <p class="font-semibold text-lg">Kirim Kado Fisik</p>
+                <p class="text-gray-600 my-2">${gift.address}</p>
+            </div>
+            `;
+        }
+        giftContainer.innerHTML += giftItem;
+      });
+
+      const weddingDate = new Date(config.weddingDate).getTime();
+      setInterval(() => {
+        const now = new Date().getTime();
+        const d = weddingDate - now;
+        if (d < 0) {
+          document.getElementById('countdown').innerHTML = "<div class='text-2xl'>Acara Telah Selesai</div>"; return;
+        }
+        document.getElementById('days').innerText = Math.floor(d / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+        document.getElementById('hours').innerText = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+        document.getElementById('minutes').innerText = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+        document.getElementById('seconds').innerText = Math.floor((d % (1000 * 60)) / 1000).toString().padStart(2, '0');
+      }, 1000);
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    function openLightbox(imageUrl) {
+      lightboxImg.src = imageUrl;
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    function copyToClipboard(elementId, button) {
+      const accountNumber = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(accountNumber).then(() => {
+        button.innerText = 'Berhasil Disalin!';
+        setTimeout(() => {
+          button.innerText = 'Salin Nomor Rekening';
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
